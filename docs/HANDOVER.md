@@ -60,6 +60,9 @@ Next session: start here, then read `tools/dioxus-spike/GATE_RESULTS.md`
   building or testing `apps/vha-desktop` (the build cannot link
   without it). Dev runs also need `$env:LIBTORCH\lib` on `PATH` so the
   DLLs load; the packaged payload copies them beside the exe instead.
+  The `desktop-release.yml` workflow installs CPU libtorch 2.7.0 on its
+  Windows runner (matching `tch` 0.20), validates the `lib` DLL folder,
+  and exports `LIBTORCH` before assembling the payload.
   The ASR model (~0.9 GB) is not bundled: download it from the
   settings screen (stored under
   `<userData>\asr-models\cohere-transcribe-2.0-nano\`), or place the
