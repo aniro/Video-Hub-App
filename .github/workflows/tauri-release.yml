@@ -67,11 +67,11 @@ jobs:
         include:
           - platform: windows-latest
             args: '--bundles nsis,msi'
-          - platform: macos-latest
-            args: '--target universal-apple-darwin'
-            rust_targets: 'aarch64-apple-darwin,x86_64-apple-darwin'
-          - platform: ubuntu-22.04
-            args: '--bundles deb,rpm,appimage'
+          # - platform: macos-latest
+          #   args: '--target universal-apple-darwin'
+          #   rust_targets: 'aarch64-apple-darwin,x86_64-apple-darwin'
+          # - platform: ubuntu-22.04
+          #   args: '--bundles deb,rpm,appimage'
     runs-on: ${{ matrix.platform }}
     steps:
       - name: Checkout
