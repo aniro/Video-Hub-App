@@ -64,7 +64,7 @@ case "$platform" in
     triple="${2:-x86_64-pc-windows-msvc}"
     curl -fL -o "$TMP/ffmpeg.zip" "https://github.com/BtbN/FFmpeg-Builds/releases/download/${FFMPEG_WINDOWS_TAG}/${FFMPEG_WINDOWS_FILE}"
     verify_sha256 "$TMP/ffmpeg.zip" "$FFMPEG_WINDOWS_SHA256"
-    unzip -o -q "$TMP/ffmpeg.zip" -d "$TMP/ffmpeg"
+    7z x "$TMP/ffmpeg.zip" -o"$TMP/ffmpeg"
     find "$TMP/ffmpeg" -name 'ffmpeg.exe' -exec cp {} "binaries/ffmpeg-${triple}.exe" \;
     find "$TMP/ffmpeg" -name 'ffprobe.exe' -exec cp {} "binaries/ffprobe-${triple}.exe" \;
     ;;

@@ -53,7 +53,7 @@ case "$platform" in
   windows)
     curl -fsSL -o "$TMP/ort.zip" "$BASE/onnxruntime-win-x64-${ORT_VERSION}.zip"
     verify_sha256 "$TMP/ort.zip" "$ORT_SHA256_WIN"
-    unzip -o -q "$TMP/ort.zip" -d "$TMP/ort"
+    7z x "$TMP/ort.zip" -o"$TMP/ort"
     cp "$TMP/ort/onnxruntime-win-x64-${ORT_VERSION}/lib/onnxruntime.dll" resources/
     cp "$TMP/ort/onnxruntime-win-x64-${ORT_VERSION}/lib/onnxruntime_providers_shared.dll" resources/
     # Note: this is the CPU package. DirectML/CUDA provider libraries are
