@@ -87,7 +87,25 @@ jobs:
         run: |
           if (-not (Get-Command makensis -ErrorAction SilentlyContinue)) {
             choco install nsis --no-progress -y
+            if ($LASTEXITCODE -ne 0) { throw "Installing NSIS failed with exit code $LASTEXITCODE." }
           }
+
+          $makensis = Get-Command makensis -ErrorAction SilentlyContinue
+          if ($makensis) {
+            $nsisDir = Split-Path -Parent $makensis.Source
+          } else {
+            $candidates = @(
+              (Join-Path ${env:ProgramFiles(x86)} 'NSIS\makensis.exe'),
+              (Join-Path $env:ProgramFiles 'NSIS\makensis.exe')
+            )
+            $makensisPath = $candidates | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+            if (-not $makensisPath) {
+              throw "NSIS installation completed, but makensis.exe was not found."
+            }
+            $nsisDir = Split-Path -Parent $makensisPath
+          }
+
+          Add-Content -Path $env:GITHUB_PATH -Value $nsisDir
 
       - name: Build NSIS installer
         shell: pwsh
