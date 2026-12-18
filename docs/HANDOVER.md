@@ -91,7 +91,9 @@ tag `archive-pre-evacuation-2026-12-25`, both at the pre-deletion commit):
   Windows runner (matching `tch` 0.20), validates the `lib` DLL folder,
   and exports `LIBTORCH` before assembling the payload.
   The NSIS install step adds the resolved `makensis.exe` directory to
-  `GITHUB_PATH`, so the following installer step can invoke it.
+  `GITHUB_PATH`, so the following installer step can invoke it. The
+  installer is compiled using its absolute workspace path so NSIS
+  `${__FILEDIR__}`-anchored icon/payload/output paths resolve correctly.
   The ASR model (~0.9 GB) is not bundled: download it from the
   settings screen (stored under
   `<userData>\asr-models\cohere-transcribe-2.0-nano\`), or place the
