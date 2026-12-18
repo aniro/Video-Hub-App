@@ -109,7 +109,12 @@ jobs:
 
       - name: Build NSIS installer
         shell: pwsh
-        run: makensis apps/vha-desktop/packaging/VideoHubApp.nsi
+        run: |
+          $installerScript = Join-Path $env:GITHUB_WORKSPACE 'apps/vha-desktop/packaging/VideoHubApp.nsi'
+          & makensis $installerScript
+          if ($LASTEXITCODE -ne 0) {
+            throw "NSIS compilation failed with exit code $LASTEXITCODE."
+          }
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
