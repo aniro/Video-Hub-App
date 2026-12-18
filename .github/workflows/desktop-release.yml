@@ -45,6 +45,29 @@ jobs:
           # apps/vha-desktop is its own workspace root.
           workspaces: apps/vha-desktop
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install libtorch
+        shell: pwsh
+        run: |
+          python -m pip install --no-cache-dir torch==2.7.0 --index-url https://download.pytorch.org/whl/cpu
+          if ($LASTEXITCODE -ne 0) { throw "Installing libtorch failed with exit code $LASTEXITCODE." }
+
+          $libtorchPath = python -c "import torch; print(torch.__path__[0])"
+          if ($LASTEXITCODE -ne 0) { throw "Locating libtorch failed with exit code $LASTEXITCODE." }
+          $libtorchLib = Join-Path $libtorchPath 'lib'
+          if (-not (Test-Path -LiteralPath $libtorchLib -PathType Container)) {
+            throw "libtorch lib folder not found: $libtorchLib"
+          }
+          if (-not (Get-ChildItem -LiteralPath $libtorchLib -Filter '*.dll' -File)) {
+            throw "No libtorch DLLs found in $libtorchLib."
+          }
+
+          Add-Content -Path $env:GITHUB_ENV -Value "LIBTORCH=$libtorchPath"
+
       - name: Fetch ffmpeg/ffprobe sidecars
         shell: bash
         run: bash src-tauri/fetch-ffmpeg.sh windows x86_64-pc-windows-msvc
