@@ -1,5 +1,9 @@
 # Handover — Dioxus migration (2026-12-14)
 
+Updated 2026-12-29: local branch `main` was rebased onto the latest
+`jamesbond/dioxus-migration-wip` (`c6071988`) and is published to
+`origin/main-dioxus`.
+
 Next session: start here, then read the gate record
 (`GATE_RESULTS.md`: entry conditions 1–11 + Phase 2 completion record) and
 `docs/superpowers/specs/2026-12-13-dioxus-desktop-migration-design.md`.
@@ -10,7 +14,7 @@ tag `archive-pre-evacuation-2026-12-25`, both at the pre-deletion commit):
 
 ## Where things stand
 
-- Local branch **`dioxus-migration-wip`** (not pushed; no PR created).
+- Local branch **`main`** (published to `origin/main-dioxus`; no PR created).
   All work below is committed on it. The Tauri shell was deleted in
   Task 32 (the Electron shell in Task 31); the Dioxus desktop app is
   the only remaining shell. Both deleted lines live on the archive ref
